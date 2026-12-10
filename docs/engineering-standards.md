@@ -31,11 +31,22 @@ say so in the note and in your report; do not drift silently.
   swallow exceptions; never return silent defaults that hide failures (a failed
   generation is a recorded failure, see the plan).
 - Logging via `logging`, not `print`, in library code. Notebooks may print results.
-- Names say what things are. Docstrings state purpose, inputs, outputs, and any
-  heuristic's limits (especially in `eval/critical.py` and `eval/terms.py`).
+- Names and types carry the meaning. Code explains itself through clear names,
+  small functions and type hints.
+- NO docstrings anywhere (modules, classes, functions, tests).
+- NO comments by default. The only permitted comment is a single line starting with
+  `# why:` that records a non-obvious constraint or trade-off a reader would
+  otherwise get wrong. Never comment what the code does, never leave section
+  banners, TODOs, or commented-out code.
+- NO emojis or decorative symbols in code, strings, log messages, test names, or
+  notebook cells and prose. Plain text only.
+- Explanations live outside the code: heuristics, limits and design reasons go in
+  the notebook markdown and `docs/decisions.md`.
 - No dead code, no commented-out code, no duplicated logic (extract it). No
   speculative features: build what the plan asks, no more.
 - Formatting and linting with `ruff` (format + lint); pre-commit hook runs them.
+- `scripts/check_code_style.py` enforces the no-docstring, `# why:`-only comment and
+  no-emoji rules over `src/`, `scripts/`, `tests/` and notebook code cells.
 
 ## 3. Tests
 
@@ -84,7 +95,7 @@ example Context7 for docs); record any use that changed a decision.
 ## 6. Quality gates before every commit
 
 All must pass, and the commit message says so:
-1. `ruff format --check` and `ruff check`
+1. `ruff format --check`, `ruff check` and `scripts/check_code_style.py`
 2. type checker
 3. `pytest` (default run) green
 4. `scripts/lint_notebooks.py` green and the task notebook executes top to bottom
@@ -95,7 +106,7 @@ Commits are small and focused, conventional-commit style (`feat:`, `fix:`, `test
 
 ## 7. Review checklist (lead and builder)
 - Was an approach note written before the code, and does the code match it?
-- Is each function single-purpose, typed, documented where heuristic?
+- Is each function single-purpose and typed, with no docstrings, no stray comments, no emojis?
 - Are errors and failures explicit and tested?
 - Were library APIs verified, with versions recorded?
 - Are there duplicated blocks, dead code, or inline constants to remove?

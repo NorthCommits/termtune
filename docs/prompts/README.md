@@ -18,6 +18,9 @@ Use the superpowers:executing-plans skill. Implement ONLY Task 0 of the plan.
 
 Rules:
 - Follow the plan's Global Constraints exactly. Deterministic code is test-first.
+- Code style: NO docstrings, NO comments (only a one-line `# why:` for a
+  non-obvious constraint), NO emojis anywhere. Explain through names, types and
+  small functions; put reasons in the notebook and docs/decisions.md.
 - Think before coding: write the approach note in docs/decisions.md first, then
   tests, then code, as docs/engineering-standards.md requires. Write clean,
   well-structured, typed code. Before using any library API, verify it with the

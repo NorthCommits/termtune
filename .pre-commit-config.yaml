@@ -1,0 +1,38 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format --check
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: ruff-lint
+        name: ruff check
+        entry: uv run ruff check
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: check-code-style
+        name: check code style (no docstrings / no bare comments / no emoji)
+        entry: uv run python scripts/check_code_style.py
+        language: system
+        pass_filenames: false
+      - id: pyright
+        name: pyright
+        entry: uv run pyright
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: pytest
+        name: pytest
+        entry: uv run pytest -q
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: lint-notebooks
+        name: lint notebooks
+        entry: uv run python scripts/lint_notebooks.py
+        language: system
+        files: '(^notebooks/.*\.ipynb$|^scripts/lint_notebooks\.py$)'
+        pass_filenames: false

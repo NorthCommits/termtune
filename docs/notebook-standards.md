@@ -64,6 +64,7 @@ limitations admitted.
 
 - Seeds fixed (`config.SEED`) and printed. No hidden state: "Restart kernel and run
   all" must succeed and reproduce the stored outputs (apart from timings).
+- Explanations belong in markdown cells, not in code comments or docstrings; code cells follow the no-docstring, `# why:`-only comment and no-emoji rules.
 - Cells small and single-purpose. No commented-out dead code. No absolute paths;
   use `termtune.config`.
 - Never touch test sets before Task 9. Notebooks 01 to 08 may only read train/dev

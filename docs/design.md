@@ -131,6 +131,12 @@ limitations, conclusions linked to `docs/decisions.md`. Logic lives in tested
 `src/` code; heavy jobs run via scripts and the notebook loads and interprets the
 results. A lint script enforces the structure.
 
+### 5.8 Phase 2 (optional, after the LoRA results): preference and RL stage
+Only started after Task 9 and an explicit owner go-ahead. Question: does a
+preference or RL stage on top of the SFT model add terminology adherence beyond
+SFT alone? Research and a staged plan are in `docs/rl-research.md`. Compared as an
+ablation under the same frozen evaluation protocol.
+
 ## 6. Success criteria
 
 - Tuned model beats its base on unseen-term and unseen-document terminology
