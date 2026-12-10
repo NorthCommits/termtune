@@ -137,6 +137,9 @@ preference or RL stage on top of the SFT model add terminology adherence beyond
 SFT alone? Research and a staged plan are in `docs/rl-research.md`. Compared as an
 ablation under the same frozen evaluation protocol.
 
+### 5.9 Record keeping and final report
+Every finding, analysis, result, issue and outcome is logged as it happens under `docs/project-log/` and `results/registry.jsonl`, per `docs/record-keeping.md`. The final report (`docs/REPORT.md`) is compiled only from these records.
+
 ## 6. Success criteria
 
 - Tuned model beats its base on unseen-term and unseen-document terminology

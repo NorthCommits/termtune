@@ -12,7 +12,8 @@ three hard gates are marked below).
 ```
 You are the builder on TermTune. Before doing anything, read in full:
 docs/design.md, docs/eval-protocol.md, docs/notebook-standards.md,
-docs/engineering-standards.md, and docs/superpowers/plans/2026-12-10-termtune.md.
+docs/engineering-standards.md, docs/record-keeping.md, and
+docs/superpowers/plans/2026-12-10-termtune.md.
 
 Use the superpowers:executing-plans skill. Implement ONLY Task 0 of the plan.
 
@@ -37,6 +38,11 @@ Rules:
   protocol, and say plainly when evidence is not enough to claim something.
 - Record every significant choice in docs/decisions.md (date, choice, reason,
   alternatives considered).
+- Keep complete records per docs/record-keeping.md: log every finding, analysis,
+  result, issue and outcome as it happens in docs/project-log/, with sources and
+  git hashes, including failures and negative results. The task is not complete
+  until its log, INDEX.md, issues.md, report-notes.md and results/registry.jsonl
+  are updated and committed.
 - Do not use any data source or tool that needs a licence we do not have.
 - Secrets (HF_TOKEN, GROQ_API_KEY) are in the gitignored .env. Never read it aloud,
   print it, or paste it anywhere; load it only through config.py.
@@ -55,11 +61,14 @@ Replace N and the notebook name (see the table in docs/notebook-standards.md).
 
 ```
 Continue as the TermTune builder. Re-read docs/design.md, docs/eval-protocol.md,
-docs/notebook-standards.md, docs/engineering-standards.md, docs/decisions.md, and Task N of
+docs/notebook-standards.md, docs/engineering-standards.md, docs/record-keeping.md,
+docs/decisions.md, the previous task's log in docs/project-log/, docs/project-log/issues.md
+(open items), docs/project-log/report-notes.md, and Task N of
 docs/superpowers/plans/2026-12-10-termtune.md. Implement ONLY Task N, test-first,
 and deliver notebooks/NN_<name>.ipynb to the notebook standards. Same rules as
 before (approach note first, verify library APIs with Context7, quality gates): record decisions, never lower evaluation rigour silently, stop and report
-if blocked. Finish with: files delivered, test and lint results, 5-line summary of
+if blocked. Before finishing, complete the task log and registry (docs/record-keeping.md section 3).
+Finish with: the log path, new issue IDs, files delivered, test and lint results, 5-line summary of
 the notebook's findings, decisions made, and what I should check before Task N+1.
 Commit when green.
 ```
@@ -72,6 +81,10 @@ Commit when green.
   any README claim is written.
 
 ## Rules for the lead when reviewing a task
+
+0. After each review, paste the lead's feedback into the next Claude Code prompt
+   as "Lead review of Task N:" so the builder records it verbatim in the task log
+   and logs how each point was addressed.
 
 1. Open the notebook first. Does it read as a story, with interpretation after
    every output? Are hypotheses written before results?
